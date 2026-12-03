@@ -1,7 +1,7 @@
 name: CI
 
 concurrency:
-  group: ct-e2e-${{ github.repository }}-${{ github.ref }}
+  group: ci-${{ github.repository }}-${{ github.ref }}
   cancel-in-progress: true
 
 on:
@@ -9,7 +9,7 @@ on:
   pull_request:
     branches:
       - master
-    types: [opened, synchronize] # Triggers on PR open and commits to PR
+    types: [opened, synchronize]  # Triggers on PR open and commits to PR
     paths-ignore:
       - '**.md'
       - 'LICENSE*'
@@ -20,5 +20,9 @@ jobs:
     uses: h5p/h5p-ci-workflows/.github/workflows/h5p-ci-workflow.yml@master
     with:
       run-translations: true
+      run-build: true
+      run-tests: false
       run-e2e: true
     secrets: inherit
+
+
